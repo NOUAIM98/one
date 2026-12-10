@@ -1,0 +1,35 @@
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.env*
+!.env.example
+*.log
+.local/
+
+# Deployment metadata, local credentials and private signing material
+.vercel/
+.aws/
+.ssh/
+.npmrc
+.netrc
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.jks
+*.keystore
+
+# Local editor settings and other credential filenames
+.vscode/
+.git-credentials
+.pypirc
+id_rsa
+id_ed25519
+service_account*.json

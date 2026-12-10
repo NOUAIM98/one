@@ -1,0 +1,112 @@
+
+@import "tailwindcss";
+
+/* Global design tokens */
+:root {
+  --background: #f5f4ee;
+  --foreground: #202820;
+  --muted: #616b60;
+  --accent: #354d37;
+  --accent-hover: #293d2b;
+  --border: #d7dcd3;
+  --surface: #ffffff;
+}
+
+/* Tailwind CSS theme */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+}
+
+/* Global styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+::selection {
+  background: #d2e0cc;
+  color: #202820;
+}
+
+:focus-visible {
+  outline: 3px solid #718a69;
+  outline-offset: 3px;
+}
+
+/* Reusable components */
+@layer components {
+  .primary-button {
+    @apply inline-flex items-center justify-center
+      gap-2 rounded-xl bg-accent px-6 py-3.5
+      font-medium text-white transition-colors;
+  }
+
+  .primary-button:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center
+      gap-2 rounded-xl border border-border
+      px-5 py-3 text-sm font-medium
+      transition-colors hover:bg-white;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-border
+      bg-white px-4 py-3 text-base
+      placeholder:text-muted/70;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-medium;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-border
+      bg-white p-5 sm:p-7;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep long personal notes within narrow screens. */
+main { overflow-wrap: anywhere; }
+input[type="range"] { min-height: 44px; }
+input[type="radio"] { min-width: 20px; min-height: 20px; }
